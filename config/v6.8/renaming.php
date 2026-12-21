@@ -7,6 +7,7 @@ use Frosh\Rector\Rule\Class_\InterfaceReplacedWithAbstractClassRector;
 use Frosh\Rector\Rule\v68\CartBehaviorIsRecalculationRector;
 use Frosh\Rector\Rule\v68\EntitySearchResultGetEntitiesRector;
 use Frosh\Rector\Rule\v68\ProductStreamBuilderBuildFiltersToEnrichCriteriaRector;
+use Frosh\Rector\Rule\v68\XmlConfigImportToYamlRector;
 use Rector\Config\RectorConfig;
 use Rector\Renaming\Rector\ClassConstFetch\RenameClassConstFetchRector;
 use Rector\Renaming\Rector\Name\RenameClassRector;
@@ -18,6 +19,7 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->rule(CartBehaviorIsRecalculationRector::class);
     $rectorConfig->rule(EntitySearchResultGetEntitiesRector::class);
     $rectorConfig->rule(ProductStreamBuilderBuildFiltersToEnrichCriteriaRector::class);
+    $rectorConfig->rule(XmlConfigImportToYamlRector::class);
 
     $rectorConfig->ruleWithConfiguration(
         InterfaceReplacedWithAbstractClassRector::class,
@@ -41,7 +43,7 @@ return static function (RectorConfig $rectorConfig): void {
         [
             new RenameClassAndConstFetch('Shopware\Core\Checkout\Cart\AbstractCartPersister', 'PERSIST_CART_ERROR_PERMISSION', 'Shopware\Core\Checkout\CheckoutPermissions', 'PERSIST_CART_ERROR'),
 
-            new RenameClassAndConstFetch('Shopware\Core\Checkout\Cart\Delivery\DeliveryProcessor', 'SKIP_DELIVERY_PRICE_RECALCULATION', 'Shopware\Core\Checkout\CheckoutPermissions', 'SKIP_PRODUCT_STOCK_VALIDATION'),
+            new RenameClassAndConstFetch('Shopware\Core\Checkout\Cart\Delivery\DeliveryProcessor', 'SKIP_DELIVERY_PRICE_RECALCULATION', 'Shopware\Core\Checkout\CheckoutPermissions', 'SKIP_DELIVERY_PRICE_RECALCULATION'),
             new RenameClassAndConstFetch('Shopware\Core\Checkout\Cart\Delivery\DeliveryProcessor', 'SKIP_DELIVERY_TAX_RECALCULATION', 'Shopware\Core\Checkout\CheckoutPermissions', 'SKIP_DELIVERY_TAX_RECALCULATION'),
 
             new RenameClassAndConstFetch('Shopware\Core\Checkout\Promotion\Cart\PromotionCollector', 'SKIP_PROMOTION', 'Shopware\Core\Checkout\CheckoutPermissions', 'SKIP_PROMOTION'),
